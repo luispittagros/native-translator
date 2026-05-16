@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
 import sys
@@ -9,6 +10,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / ".agents" / "skills" / "native-localization-translator" / "scripts" / "i18n_qa.py"
+
+
+def load_qa_module():
+    spec = importlib.util.spec_from_file_location("i18n_qa_under_test", SCRIPT)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Failed to load QA script from {SCRIPT}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+QA = load_qa_module()
 
 
 class I18nQaScriptTests(unittest.TestCase):
@@ -38,6 +52,30 @@ class I18nQaScriptTests(unittest.TestCase):
         result = self.run_qa({"hello": "Hi {name}"}, {"hello": "Γεια σου {user}"})
         self.assertEqual(result.returncode, 1)
         self.assertIn("placeholder mismatch", result.stdout)
+
+    def test_literal_percent_after_brace_token_is_not_printf_placeholder(self) -> None:
+        self.assertEqual(QA.collect_placeholders("{percent}% complete"), ["{percent}"])
+        self.assertEqual(QA.collect_placeholders("Com {bodyFat}% de gordura"), ["{bodyFat}"])
+
+    def test_literal_percent_after_brace_token_passes_cli_qa(self) -> None:
+        result = self.run_qa(
+            {"progress": "{percent}% complete", "bodyFat": "With {bodyFat}% body fat"},
+            {"progress": "{percent}% concluído", "bodyFat": "Com {bodyFat}% de gordura"},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_printf_placeholders_are_still_detected(self) -> None:
+        placeholders = QA.collect_placeholders("%s %d %@ %1$@ %.2f")
+        self.assertCountEqual(placeholders, ["%s", "%d", "%@", "%1$@", "%.2f"])
+
+    def test_localized_example_email_placeholders_are_allowed(self) -> None:
+        result = self.run_qa({"emailPlaceholder": "you@example.com"}, {"emailPlaceholder": "email@exemplo.com"})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_non_placeholder_contact_emails_require_exact_parity(self) -> None:
+        result = self.run_qa({"supportEmail": "Contact support@example.com"}, {"supportEmail": "Contacte apoio@example.com"})
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("email mismatch", result.stdout)
 
     def test_ci_fails_on_major_untranslated_label(self) -> None:
         default = self.run_qa({"save": "Save"}, {"save": "Save"})

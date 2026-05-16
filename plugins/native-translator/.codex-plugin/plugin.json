@@ -1,0 +1,38 @@
+{
+  "name": "native-translator",
+  "version": "4.1.1",
+  "description": "Native-quality localization, transcreation, locale-file editing, translation review, and strict JSON i18n QA for Codex.",
+  "author": {
+    "name": "Luis Pitta Gros"
+  },
+  "license": "LicenseRef-Internal-Use-Only",
+  "keywords": [
+    "translation",
+    "localization",
+    "i18n",
+    "l10n",
+    "transcreation",
+    "locale-files",
+    "qa",
+    "accessibility",
+    "culture"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Native Translator",
+    "shortDescription": "Native-quality localization and i18n QA.",
+    "longDescription": "Translate, localize, transcreate, and review locale files, UI strings, marketing copy, SEO metadata, emails, and product text. Includes cultural-fit rules, glossary/TM protocols, accessibility guidance, locale-specific style rules, and strict JSON i18n QA.",
+    "developerName": "Luis Pitta Gros",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Review locale files for native fluency, placeholder parity, ICU safety, and cultural fit.",
+      "Translate new English strings into pt-PT, el-GR, es-ES, and fr-FR while preserving i18n syntax.",
+      "Use Native Translator to run strict JSON i18n QA between en.json and each target locale JSON file."
+    ],
+    "brandColor": "#4F46E5"
+  }
+}

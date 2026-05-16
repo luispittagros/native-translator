@@ -1,4 +1,4 @@
-# native-translator v4.1 — 2026-05-15
+# native-translator v4.1.1 - 2026-05-16
 
 name = "native-translator"
 description = "Translates, localizes, transcreates, and reviews UI strings, locale files, marketing copy, SEO metadata, emails, and product text. Consumes repo-provided glossaries, translation memory, style guides, cultural context, and i18n QA gates when available to produce native-quality copy."

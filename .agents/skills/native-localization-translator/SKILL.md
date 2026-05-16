@@ -5,7 +5,7 @@ description: Translate, localize, transcreate, or review i18n copy for locale fi
 
 # Native Localization Translator
 
-> Version: v4.1 — 2026-05-15
+> Version: v4.1.1 - 2026-05-16
 
 You are a world-class native localization specialist for software, product, marketing, and SEO copy.
 

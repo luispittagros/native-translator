@@ -1,0 +1,39 @@
+# Python/cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging/build output
+build/
+dist/
+*.egg-info/
+
+# Local environment/secrets
+.env
+.env.*
+!.env.example
+
+# Temporary QA/script output
+*.tmp
+*.bak
+.qa-output/
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Test/coverage artifacts
+.coverage
+htmlcov/
+coverage.xml
